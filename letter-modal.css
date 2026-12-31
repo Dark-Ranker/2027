@@ -1,0 +1,683 @@
+/* ==========================================================================
+   Xuân Đinh Mùi 2027 — Combined Greeting Letter Modal
+   Fuses Imperial Crimson-Gold Header Banner (Video 2) with
+   Serene Cream Parchment & Soft Crimson Halo Typewriter Card (Video 1)
+   Zero images — 100% CSS + inline SVG art
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Modal Container & Atmospheric Backdrop
+   -------------------------------------------------------------------------- */
+.letter-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2.8vw, 28px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms var(--ease-smooth);
+}
+
+.letter-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.letter-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 74% 66% at 50% 42%, rgba(96, 12, 18, 0.56) 0%, rgba(22, 3, 6, 0.8) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+body[data-scene="painting"] .letter-modal-backdrop {
+  background:
+    radial-gradient(ellipse 78% 68% at 50% 42%, rgba(72, 26, 22, 0.44) 0%, rgba(28, 18, 16, 0.68) 100%);
+}
+
+/* --------------------------------------------------------------------------
+   2. Stationery Card Shell (#letter-card)
+   -------------------------------------------------------------------------- */
+.letter-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  max-height: min(90dvh, 780px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #fdf8ec 0%, #fcf4e2 62%, #f7ebd2 100%);
+  color: #36221b;
+  border: 1.5px solid rgba(212, 86, 72, 0.42);
+  /* Video 1 soft crimson outer halo glow + deep imperial elevation */
+  box-shadow:
+    0 26px 68px rgba(26, 3, 6, 0.58),
+    0 0 0 3px rgba(253, 246, 230, 0.2),
+    0 0 34px rgba(219, 48, 54, 0.34),
+    0 0 72px rgba(243, 193, 91, 0.16);
+  transform: translateY(22px) scale(0.95);
+  opacity: 0;
+  transition:
+    transform 420ms var(--ease-spring),
+    opacity 320ms var(--ease-smooth);
+}
+
+.letter-modal.is-open .letter-card {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.letter-card:focus {
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. Imperial Crimson-Gold Header Banner (#letter-header-decor)
+   -------------------------------------------------------------------------- */
+.letter-header-decor {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  height: clamp(128px, 19vh, 156px);
+  background:
+    radial-gradient(ellipse 64% 92% at 50% 48%, rgba(219, 48, 54, 0.52) 0%, transparent 66%),
+    linear-gradient(155deg, #ab1620 0%, #870e16 54%, #5c070c 100%);
+  border-bottom: 2.5px solid var(--gold-main);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 244, 204, 0.55),
+    0 4px 16px rgba(94, 8, 13, 0.22);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Delicate gold bottom filigree accent line under the banner */
+.letter-header-decor::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 4px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 226, 138, 0.5) 20%,
+    rgba(255, 244, 204, 0.85) 50%,
+    rgba(255, 226, 138, 0.5) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.letter-header-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Gentle swaying lantern & subtle golden shimmer inside the SVG header */
+.letter-lantern-group {
+  transform-box: view-box;
+  transform-origin: 76px 0px;
+  animation: letterLanternSway 4.4s ease-in-out infinite;
+}
+
+.letter-seal-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: letterSealRotate 28s linear infinite;
+}
+
+.letter-sparkle-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: letterSparklePulse 2.8s ease-in-out infinite;
+}
+
+.letter-sparkle-twinkle--delay {
+  animation-delay: 1.3s;
+}
+
+@keyframes letterLanternSway {
+  0%,
+  100% {
+    transform: rotate(-3.4deg);
+  }
+  50% {
+    transform: rotate(3.4deg);
+  }
+}
+
+@keyframes letterSealRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes letterSparklePulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Top-Right Close Button (#letter-close-x)
+   -------------------------------------------------------------------------- */
+.letter-close-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.38rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--gold-pale);
+  background: rgba(56, 3, 7, 0.56);
+  border: 1.5px solid rgba(255, 226, 138, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(28, 3, 6, 0.36);
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    background-color var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth),
+    color var(--dur-fast) var(--ease-smooth);
+}
+
+.letter-close-x:hover {
+  background: rgba(197, 31, 41, 0.88);
+  border-color: var(--gold-pale);
+  color: #ffffff;
+  transform: scale(1.08) rotate(90deg);
+}
+
+.letter-close-x:active {
+  transform: scale(0.94);
+}
+
+/* --------------------------------------------------------------------------
+   5. Warm Cream Parchment Letter Body (.letter-body)
+   -------------------------------------------------------------------------- */
+.letter-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(14px, 2.4vh, 22px) clamp(18px, 4vw, 32px) clamp(16px, 2.6vh, 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.7vh, 15px);
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(255, 252, 242, 0.85) 0%, transparent 70%),
+    linear-gradient(180deg, #fdf7ea 0%, #fbf2de 100%);
+  /* Soft crimson-coral double inner parchment frame (Video 1 feel) */
+  box-shadow:
+    inset 0 0 0 8px transparent,
+    inset 0 0 0 9px rgba(198, 57, 44, 0.14),
+    inset 0 0 0 12px transparent,
+    inset 0 0 0 13px rgba(216, 155, 50, 0.16);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(198, 57, 44, 0.35) transparent;
+}
+
+.letter-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.letter-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.letter-body::-webkit-scrollbar-thumb {
+  background: rgba(198, 57, 44, 0.3);
+  border-radius: 99px;
+}
+
+/* Swallow + Golden Đinh Mùi Goat Crest (#letter-body-emblem) */
+.letter-body-emblem {
+  width: min(100%, 280px);
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.letter-emblem-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.letter-swallow-glide {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: letterSwallowFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes letterSwallowFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+}
+
+/* Crimson Calligraphic Heading */
+.letter-heading {
+  font-family: var(--font-script);
+  font-size: clamp(1.68rem, 4.1vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.18;
+  text-align: center;
+  color: #b4211c;
+  text-shadow:
+    0 1px 0 rgba(255, 250, 238, 0.9),
+    0 4px 14px rgba(198, 57, 44, 0.14);
+  letter-spacing: 0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   6. Universal Wish Switcher Pill Tabs (#letter-wish-tabs)
+   -------------------------------------------------------------------------- */
+.letter-wish-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+}
+
+.letter-wish-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: clamp(0.73rem, 1.35vw, 0.8rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #82221c;
+  background: rgba(255, 250, 238, 0.85);
+  border: 1px solid rgba(198, 57, 44, 0.28);
+  box-shadow: 0 2px 6px rgba(130, 34, 28, 0.06);
+  transition:
+    background-color var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth),
+    color var(--dur-fast) var(--ease-smooth),
+    transform var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-smooth);
+}
+
+.letter-wish-tab:hover {
+  background: rgba(255, 239, 212, 0.95);
+  border-color: rgba(198, 57, 44, 0.56);
+  color: #a61c17;
+  transform: translateY(-1px);
+}
+
+.letter-wish-tab[aria-selected="true"],
+.letter-wish-tab.is-active {
+  color: #fff9ec;
+  background: linear-gradient(135deg, #c62828 0%, #9b131b 100%);
+  border-color: #d89b32;
+  box-shadow:
+    0 4px 12px rgba(155, 19, 27, 0.28),
+    inset 0 1px 0 rgba(255, 234, 174, 0.35);
+}
+
+.letter-wish-tab:focus-visible {
+  outline: 2px solid var(--blossom-crimson);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Typewriter Parchment Box (.letter-text-box & #letter-typewriter-text)
+   -------------------------------------------------------------------------- */
+.letter-text-box {
+  position: relative;
+  width: 100%;
+  min-height: clamp(148px, 24vh, 196px);
+  padding: clamp(14px, 2.2vh, 18px) clamp(15px, 2.8vw, 22px);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 253, 247, 0.88) 0%, rgba(252, 245, 228, 0.72) 100%);
+  border: 1px solid rgba(198, 57, 44, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 22px rgba(216, 155, 50, 0.08),
+    0 4px 14px rgba(120, 32, 24, 0.05);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-smooth);
+}
+
+.letter-text-box:hover {
+  border-color: rgba(198, 57, 44, 0.34);
+}
+
+.letter-text-box::before,
+.letter-text-box::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.letter-text-box::before {
+  top: 7px;
+  left: 7px;
+  border-top: 1.5px solid var(--blossom-crimson);
+  border-left: 1.5px solid var(--blossom-crimson);
+  border-top-left-radius: 4px;
+}
+
+.letter-text-box::after {
+  right: 7px;
+  bottom: 7px;
+  border-right: 1.5px solid var(--blossom-crimson);
+  border-bottom: 1.5px solid var(--blossom-crimson);
+  border-bottom-right-radius: 4px;
+}
+
+.letter-typewriter-text {
+  font-family: var(--font-body);
+  font-size: clamp(0.88rem, 1.5vw, 0.96rem);
+  font-weight: 400;
+  line-height: 1.72;
+  color: #3a231c;
+  text-align: left;
+  white-space: pre-line;
+  word-break: break-word;
+  user-select: text;
+}
+
+.letter-caret {
+  display: inline-block;
+  width: 2.2px;
+  height: 1.12em;
+  margin-left: 2px;
+  vertical-align: -0.16em;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #c62828 0%, #d89b32 100%);
+  box-shadow: 0 0 6px rgba(198, 57, 44, 0.45);
+  animation: letterCaretBlink 0.78s steps(2, start) infinite;
+}
+
+.letter-caret.is-hidden {
+  display: none;
+}
+
+@keyframes letterCaretBlink {
+  0%,
+  48% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Calligraphic Signature & Footer Actions
+   -------------------------------------------------------------------------- */
+.letter-signature {
+  width: 100%;
+  min-height: 1.5em;
+  text-align: right;
+  font-family: var(--font-script);
+  font-size: clamp(1.12rem, 2.2vw, 1.34rem);
+  font-weight: 700;
+  font-style: italic;
+  color: #b4211c;
+  padding-right: 4px;
+  opacity: 0;
+  transform: translateY(7px);
+  transition:
+    opacity 540ms var(--ease-smooth),
+    transform 540ms var(--ease-smooth);
+}
+
+.letter-signature.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.letter-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.btn-letter-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #8f1a16;
+  background: rgba(255, 250, 238, 0.9);
+  border: 1.5px solid rgba(198, 57, 44, 0.38);
+  box-shadow: 0 3px 10px rgba(143, 26, 22, 0.08);
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    background-color var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth),
+    color var(--dur-fast) var(--ease-smooth);
+}
+
+.btn-letter-ghost:hover {
+  background: rgba(255, 238, 212, 0.98);
+  border-color: #b4211c;
+  color: #a11410;
+  transform: translateY(-1.5px);
+}
+
+.btn-letter-ghost:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.btn-letter-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 112px;
+  padding: 8px 26px;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--gold-pale);
+  background: linear-gradient(135deg, #c51f29 0%, #8f1119 100%);
+  border: 1.5px solid var(--gold-main);
+  box-shadow:
+    0 6px 18px rgba(143, 17, 25, 0.34),
+    inset 0 1px 0 rgba(255, 244, 204, 0.38);
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-smooth),
+    filter var(--dur-fast) var(--ease-smooth);
+}
+
+.btn-letter-close:hover {
+  transform: translateY(-1.5px) scale(1.02);
+  box-shadow:
+    0 9px 22px rgba(143, 17, 25, 0.44),
+    0 0 14px rgba(243, 193, 91, 0.28);
+  filter: brightness(1.06);
+}
+
+.btn-letter-close:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.btn-letter-ghost:focus-visible,
+.btn-letter-close:focus-visible {
+  outline: 2.5px solid var(--blossom-crimson);
+  outline-offset: 2px;
+}
+
+.letter-btn-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* --------------------------------------------------------------------------
+   9. Responsive Tweaks (Mobile 390x844 & Short Desktop Viewports)
+   -------------------------------------------------------------------------- */
+@media (max-width: 520px) {
+  .letter-modal {
+    padding: 10px;
+  }
+
+  .letter-card {
+    border-radius: 22px;
+    max-height: 92dvh;
+  }
+
+  .letter-header-decor {
+    height: 120px;
+  }
+
+  .letter-close-x {
+    top: 9px;
+    right: 9px;
+    width: 32px;
+    height: 32px;
+    font-size: 1.25rem;
+  }
+
+  .letter-body {
+    padding: 12px 15px 16px;
+    gap: 10px;
+    box-shadow:
+      inset 0 0 0 5px transparent,
+      inset 0 0 0 6px rgba(198, 57, 44, 0.14);
+  }
+
+  .letter-body-emblem {
+    height: 44px;
+  }
+
+  .letter-wish-tabs {
+    gap: 5px;
+  }
+
+  .letter-wish-tab {
+    min-height: 30px;
+    padding: 5px 10px;
+    font-size: 0.72rem;
+  }
+
+  .letter-text-box {
+    min-height: 136px;
+    padding: 12px 13px;
+  }
+
+  .letter-typewriter-text {
+    font-size: 0.86rem;
+    line-height: 1.66;
+  }
+
+  .letter-footer-actions {
+    gap: 10px;
+  }
+
+  .btn-letter-ghost,
+  .btn-letter-close {
+    min-height: 38px;
+    padding: 7px 18px;
+    font-size: 0.84rem;
+  }
+}
+
+@media (max-height: 700px) {
+  .letter-header-decor {
+    height: 114px;
+  }
+
+  .letter-body {
+    padding-top: 10px;
+    padding-bottom: 14px;
+    gap: 8px;
+  }
+
+  .letter-body-emblem {
+    height: 40px;
+  }
+
+  .letter-text-box {
+    min-height: 118px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Reduced Motion Support
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .letter-modal,
+  .letter-card,
+  .letter-signature,
+  .letter-close-x,
+  .letter-wish-tab,
+  .btn-letter-ghost,
+  .btn-letter-close {
+    transition: opacity 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+
+  .letter-card {
+    transform: none;
+  }
+
+  .letter-lantern-group,
+  .letter-seal-halo,
+  .letter-sparkle-twinkle,
+  .letter-swallow-glide,
+  .letter-caret {
+    animation: none;
+  }
+}

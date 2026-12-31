@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chúc Mừng Năm Mới 2027 · Xuân Đinh Mùi</title>
+  <meta name="description" content="Thiệp chúc mừng năm mới Xuân Đinh Mùi 2027 — Gửi lời chúc bình an, an khang thịnh vượng và hạnh phúc đến tất cả mọi người, mọi nhà.">
+  <meta name="theme-color" content="#8f1119">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238f1119'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23ffe28a' stroke-width='2.5'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23ffe28a'%3E27%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/festive-stage.css">
+  <link rel="stylesheet" href="styles/ink-landscape.css">
+  <link rel="stylesheet" href="styles/letter-modal.css">
+</head>
+<body data-scene="envelope">
+  <main id="app">
+    <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+    <!-- Scene 1: Phong thư đỏ Xuân Đinh Mùi 2027 -->
+    <section id="scene-envelope" class="scene scene--active" aria-label="Phong thư đầu xuân 2027">
+      <div id="envelope-bg-decor" class="bg-decor-layer" aria-hidden="true"></div>
+      <div class="envelope-stage-inner">
+        <header class="envelope-header">
+          <p class="eyebrow-gold">XUÂN ĐINH MÙI 2027</p>
+          <h1 class="script-title">Một lá thư xuân yêu thương</h1>
+          <p class="recipient-script">Gửi Tất Cả Mọi Người</p>
+        </header>
+        <div id="envelope-mount" class="envelope-mount" role="button" tabindex="0" aria-label="Chạm vào phong thư để mở"></div>
+        <p id="envelope-prompt" class="envelope-prompt" role="button" tabindex="0" aria-label="Chạm vào phong thư để mở tranh xuân">Chạm vào phong thư để mở tranh xuân</p>
+      </div>
+    </section>
+
+    <!-- Scene 2: Sân khấu cung đình Xuân Đinh Mùi 2027 -->
+    <section id="scene-festive" class="scene" aria-label="Sân khấu Xuân Đinh Mùi 2027" aria-hidden="true">
+      <div id="festive-bg-decor" class="bg-decor-layer" aria-hidden="true"></div>
+      <div class="festive-stage-inner">
+        <div id="diamond-plaques" class="diamond-plaques" aria-live="polite"></div>
+        <div id="golden-medallion-mount" class="golden-medallion-mount"></div>
+        <div class="festive-hero-text">
+          <div class="year-display">2027</div>
+          <p class="year-subtitle">XUÂN ĐINH MÙI · AN KHANG THỊNH VƯỢNG</p>
+          <p class="recipient-script recipient-script--lg">Gửi Tất Cả Mọi Người</p>
+        </div>
+        <div class="festive-actions">
+          <button type="button" id="btn-enter-painting" class="btn-festive-primary">Ấn vào đây nè · Mở tranh hoa đào</button>
+          <button type="button" id="btn-open-letter-festive" class="btn-festive-secondary">Mở thư chúc Tết</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 3: Tranh thủy mặc hoa đào nở 2027 -->
+    <section id="scene-painting" class="scene" aria-label="Tranh thủy mặc hoa đào nở 2027" aria-hidden="true">
+      <canvas id="ink-canvas"></canvas>
+      <header id="ink-headline" class="ink-headline">
+        <div class="ink-title-row">
+          <h2 class="ink-main-title">Chúc Mừng Năm Mới</h2>
+          <span class="ink-red-seal" aria-label="Con dấu Đinh Mùi">Đinh<br>Mùi</span>
+        </div>
+        <p class="ink-sub-title">Xuân 2027 · Kính chúc tất cả mọi người bình an &amp; hạnh phúc</p>
+      </header>
+      <div id="ink-characters-layer" class="ink-characters-layer"></div>
+      <div id="ink-floating-cta" class="ink-floating-cta">
+        <button type="button" id="btn-open-letter-painting" class="btn-ink-letter">Mở thư chúc Tết gửi mọi người</button>
+      </div>
+      <p id="ink-click-hint" class="ink-click-hint">Chạm vào bức tranh để cánh đào bay &amp; pháo hoa nở</p>
+    </section>
+  </main>
+
+  <!-- Modal Thư Chúc Tết (máy chữ & chọn 3 lời chúc) -->
+  <div id="letter-modal" class="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-modal-heading" hidden>
+    <div id="letter-modal-backdrop" class="letter-modal-backdrop"></div>
+    <article id="letter-card" class="letter-card">
+      <div id="letter-header-decor" class="letter-header-decor"></div>
+      <button type="button" id="letter-close-x" class="letter-close-x" aria-label="Đóng thư">&times;</button>
+      <div class="letter-body">
+        <div id="letter-body-emblem" class="letter-body-emblem"></div>
+        <h2 id="letter-modal-heading" class="letter-heading">Gửi Tất Cả Mọi Người!</h2>
+        <div id="letter-wish-tabs" class="letter-wish-tabs" role="tablist" aria-label="Chọn lời chúc Tết"></div>
+        <div class="letter-text-box">
+          <p id="letter-typewriter-text" class="letter-typewriter-text"></p>
+        </div>
+        <p id="letter-signature" class="letter-signature"></p>
+        <div class="letter-footer-actions">
+          <button type="button" id="btn-letter-replay" class="btn-letter-ghost">Đọc lại</button>
+          <button type="button" id="btn-letter-close" class="btn-letter-close">Đóng</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Thanh điều hướng nổi thích ứng hai chủ đề -->
+  <nav id="floating-dock" class="floating-dock" aria-label="Điều hướng thiệp Xuân 2027">
+    <button type="button" id="nav-envelope" class="dock-btn is-active" data-target-scene="envelope" aria-current="page">Phong thư</button>
+    <button type="button" id="nav-festive" class="dock-btn" data-target-scene="festive">Thiệp 2027</button>
+    <button type="button" id="nav-painting" class="dock-btn" data-target-scene="painting">Tranh đào</button>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button type="button" id="nav-letter" class="dock-btn dock-btn--accent">Thư chúc</button>
+    <button type="button" id="nav-firework" class="dock-btn" title="Bắn pháo hoa chúc mừng">Pháo hoa</button>
+    <button type="button" id="nav-audio" class="dock-btn dock-btn--icon" aria-pressed="false" aria-label="Bật hoặc tắt nhạc Xuân" title="Nhạc Xuân">
+      <svg class="dock-audio-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </nav>
+
+  <script defer src="js/state-and-wishes.js"></script>
+  <script defer src="js/festive-stage.js"></script>
+  <script defer src="js/ink-landscape.js"></script>
+  <script defer src="js/fireworks-fx.js"></script>
+  <script defer src="js/letter-modal.js"></script>
+  <script defer src="js/tet-audio.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

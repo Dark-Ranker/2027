@@ -1,0 +1,972 @@
+/* ==========================================================================
+   Xuân Đinh Mùi 2027 — Scene 3: Ink-Wash Landscape & Chibi Riverbank Stage
+   Owner: Agent 3 (Họa Sĩ Tranh Thủy Mặc & Hoạt Hình Hoa Đào)
+   Pure Canvas 2D + Inline SVG + CSS (100% Procedural Vector Art)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Scene Painting Canvas & Rice-Paper Atmosphere
+   -------------------------------------------------------------------------- */
+#scene-painting {
+  background:
+    radial-gradient(ellipse 84% 72% at 50% 34%, var(--paper-light) 0%, var(--paper-bg) 62%, var(--paper-warm) 100%);
+  color: var(--ink-black);
+}
+
+/* Subtle traditional hand-mounted scroll vignette along outer edges */
+#scene-painting::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: calc(var(--z-ink-canvas) + 1);
+  background:
+    radial-gradient(ellipse 108% 104% at 50% 48%, transparent 66%, rgba(164, 142, 110, 0.16) 100%);
+}
+
+/* Delicate inner scroll border echo (soft ink-sepia hairline) */
+#scene-painting::after {
+  content: '';
+  position: absolute;
+  inset: clamp(8px, 1.4vw, 18px);
+  border: 1px solid rgba(55, 52, 48, 0.1);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+  z-index: calc(var(--z-ink-canvas) + 1);
+}
+
+#ink-canvas {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* --------------------------------------------------------------------------
+   2. Top Ink-Crimson Headline & Carved Red Seal (#ink-headline)
+   -------------------------------------------------------------------------- */
+#ink-headline {
+  top: clamp(14px, 2.8vh, 32px);
+  width: min(94vw, 760px);
+  gap: 5px;
+  transition:
+    opacity 900ms var(--ease-ink),
+    transform 960ms var(--ease-ink),
+    filter 820ms var(--ease-smooth);
+}
+
+#scene-painting.ink-choreo-active #ink-headline:not(.is-revealed) {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-14px) scale(0.97);
+  filter: blur(2px);
+}
+
+#scene-painting.ink-choreo-active #ink-headline.is-revealed {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.ink-title-row {
+  position: relative;
+  gap: clamp(10px, 1.6vw, 18px);
+}
+
+.ink-main-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.68rem, 4.3vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.025em;
+  color: #c2362a;
+  background: linear-gradient(
+    176deg,
+    #d84334 0%,
+    #c2362a 48%,
+    #972017 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter:
+    drop-shadow(0 1px 0 rgba(250, 245, 234, 0.92))
+    drop-shadow(0 3px 10px rgba(194, 54, 42, 0.18))
+    drop-shadow(0 0 18px rgba(244, 236, 220, 0.95));
+}
+
+/* Authentic vermilion stone seal stamp (triện son "Đinh Mùi") */
+.ink-red-seal {
+  position: relative;
+  width: clamp(36px, 4.2vw, 48px);
+  height: clamp(36px, 4.2vw, 48px);
+  border-radius: 4px;
+  background: linear-gradient(145deg, #c63026 0%, var(--seal-red) 62%, #9a1e18 100%);
+  color: #fcf5e8;
+  font-family: var(--font-display);
+  font-size: clamp(0.6rem, 0.95vw, 0.74rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.08;
+  border: 1.5px solid rgba(252, 245, 232, 0.78);
+  box-shadow:
+    0 3px 10px rgba(164, 34, 26, 0.28),
+    0 0 0 1.5px rgba(185, 40, 33, 0.78),
+    inset 0 0 0 1.5px rgba(252, 245, 232, 0.32);
+  transform: rotate(-4.5deg);
+  transition: transform 680ms var(--ease-spring);
+}
+
+#scene-painting.ink-choreo-active #ink-headline:not(.is-revealed) .ink-red-seal {
+  transform: rotate(-16deg) scale(1.25);
+}
+
+#scene-painting.ink-choreo-active #ink-headline.is-revealed .ink-red-seal {
+  transform: rotate(-4.5deg) scale(1);
+}
+
+.ink-sub-title {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: clamp(0.76rem, 1.38vw, 0.96rem);
+  font-weight: 500;
+  color: var(--ink-charcoal);
+  letter-spacing: 0.035em;
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  background: radial-gradient(ellipse 95% 90% at 50% 50%, rgba(244, 236, 220, 0.82) 0%, rgba(244, 236, 220, 0) 100%);
+  text-shadow: 0 1px 10px rgba(250, 245, 234, 0.98);
+}
+
+.ink-sub-title::before,
+.ink-sub-title::after {
+  content: '';
+  display: inline-block;
+  width: clamp(12px, 2vw, 24px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(194, 54, 42, 0.55));
+  flex-shrink: 0;
+}
+
+.ink-sub-title::after {
+  background: linear-gradient(90deg, rgba(194, 54, 42, 0.55), transparent);
+}
+
+/* --------------------------------------------------------------------------
+   3. Riverbank Pure-SVG Characters Stage (#ink-characters-layer)
+      Anchored along the exact 73% horizon line (bottom: 27%)
+   -------------------------------------------------------------------------- */
+.ink-characters-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-ink-characters);
+  overflow: hidden;
+}
+
+.ink-char-anchor {
+  position: absolute;
+  bottom: calc(27% - 4px);
+  pointer-events: none;
+  transition:
+    opacity 760ms var(--ease-ink),
+    transform 860ms var(--ease-spring);
+}
+
+/* Choreographed entrance pop-in right after the peach tree blossoms (~3.0s) */
+#scene-painting.ink-choreo-active .ink-characters-layer:not(.is-revealed) .ink-char-anchor {
+  opacity: 0;
+  transform: translateY(22px) scale(0.84);
+}
+
+#scene-painting.ink-choreo-active .ink-characters-layer.is-revealed .ink-char-anchor {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Staggered arrival: Baby Goat first, Chibi Kids a beat after */
+.ink-char-anchor--goat {
+  left: clamp(8%, 17.5vw, 23%);
+  transition-delay: 40ms;
+}
+
+.ink-char-anchor--chibi-group {
+  left: clamp(57%, 60.5vw, 64.5%);
+  display: inline-flex;
+  align-items: flex-end;
+  gap: clamp(4px, 1.3vw, 18px);
+  transition-delay: 180ms;
+}
+
+/* Shared clickable character container */
+.ink-char {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ink-char-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 2px 4px rgba(34, 28, 24, 0.1));
+}
+
+/* --------------------------------------------------------------------------
+   3A. Left Riverbank — Bé Dê Đinh Mùi 2027 (Pure SVG)
+   -------------------------------------------------------------------------- */
+.ink-char--goat {
+  width: clamp(86px, 8.8vw, 124px);
+  transform-origin: 50% 94%;
+}
+
+.goat-body-group {
+  transform-origin: 70px 118px;
+  animation: goat-hop 2.45s cubic-bezier(0.38, 0.04, 0.36, 1) infinite;
+}
+
+.goat-shadow {
+  transform-origin: 70px 128px;
+  animation: goat-shadow-hop 2.45s cubic-bezier(0.38, 0.04, 0.36, 1) infinite;
+}
+
+.goat-ear-left {
+  transform-origin: 48px 54px;
+  animation: goat-ear-l 2.45s ease-in-out infinite;
+}
+
+.goat-ear-right {
+  transform-origin: 92px 54px;
+  animation: goat-ear-r 2.45s ease-in-out infinite;
+}
+
+.goat-tail {
+  transform-origin: 32px 92px;
+  animation: goat-tail-wag 0.9s ease-in-out infinite alternate;
+}
+
+.goat-charm {
+  transform-origin: 74px 93px;
+  animation: goat-charm-sway 2.45s ease-in-out infinite;
+}
+
+.ink-char--goat:hover .goat-body-group,
+.ink-char--goat.is-excited .goat-body-group {
+  animation-duration: 1.15s;
+}
+
+@keyframes goat-hop {
+  0%,
+  100% {
+    transform: translateY(0) scaleX(1) scaleY(1) rotate(0deg);
+  }
+  10% {
+    transform: translateY(2px) scaleX(1.06) scaleY(0.93) rotate(-2deg);
+  }
+  26% {
+    transform: translateY(-19px) scaleX(0.95) scaleY(1.06) rotate(4deg);
+  }
+  42% {
+    transform: translateY(1px) scaleX(1.05) scaleY(0.94) rotate(-1deg);
+  }
+  52% {
+    transform: translateY(0) scaleX(1) scaleY(1) rotate(0deg);
+  }
+  64% {
+    transform: translateY(1.5px) scaleX(1.04) scaleY(0.96) rotate(1.5deg);
+  }
+  78% {
+    transform: translateY(-11px) scaleX(0.97) scaleY(1.04) rotate(-3deg);
+  }
+  91% {
+    transform: translateY(1px) scaleX(1.03) scaleY(0.97) rotate(0.5deg);
+  }
+}
+
+@keyframes goat-shadow-hop {
+  0%,
+  100%,
+  52% {
+    transform: scaleX(1);
+    opacity: 0.24;
+  }
+  26% {
+    transform: scaleX(0.72);
+    opacity: 0.12;
+  }
+  78% {
+    transform: scaleX(0.84);
+    opacity: 0.16;
+  }
+}
+
+@keyframes goat-ear-l {
+  0%,
+  100%,
+  52% {
+    transform: rotate(0deg);
+  }
+  26% {
+    transform: rotate(13deg);
+  }
+  78% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes goat-ear-r {
+  0%,
+  100%,
+  52% {
+    transform: rotate(0deg);
+  }
+  26% {
+    transform: rotate(-13deg);
+  }
+  78% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes goat-tail-wag {
+  0% {
+    transform: rotate(-12deg);
+  }
+  100% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes goat-charm-sway {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  30% {
+    transform: rotate(11deg);
+  }
+  72% {
+    transform: rotate(-9deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3B. Right Riverbank — Chibi Boy (Tumbling/Bouncing) & Chibi Girl (Waving)
+   -------------------------------------------------------------------------- */
+.ink-char--boy,
+.ink-char--girl {
+  width: clamp(76px, 7.6vw, 106px);
+  transform-origin: 50% 94%;
+}
+
+/* Chibi Boy: playful cheerful bounce + periodic joyful mid-air somersault/tumble */
+.chibi-boy-mover {
+  transform-origin: 60px 80px;
+  animation: chibi-tumble 6.8s cubic-bezier(0.42, 0, 0.24, 1) infinite;
+}
+
+.chibi-boy-shadow {
+  transform-origin: 60px 132px;
+  animation: chibi-boy-shadow 6.8s ease-in-out infinite;
+}
+
+.chibi-boy-arm-l {
+  transform-origin: 42px 88px;
+  animation: boy-arm-cheer-l 1.7s ease-in-out infinite alternate;
+}
+
+.chibi-boy-arm-r {
+  transform-origin: 78px 88px;
+  animation: boy-arm-cheer-r 1.7s ease-in-out infinite alternate;
+}
+
+.ink-char--boy.is-excited .chibi-boy-mover {
+  animation-duration: 2.2s;
+}
+
+@keyframes chibi-tumble {
+  0%,
+  100% {
+    transform: translateY(0) scaleX(1) scaleY(1) rotate(0deg);
+  }
+  7% {
+    transform: translateY(-9px) scaleX(0.97) scaleY(1.04) rotate(-3deg);
+  }
+  14% {
+    transform: translateY(1px) scaleX(1.04) scaleY(0.95) rotate(1deg);
+  }
+  20% {
+    transform: translateY(4px) scaleX(1.09) scaleY(0.88) rotate(-5deg);
+  }
+  33% {
+    transform: translateY(-42px) scaleX(0.96) scaleY(0.98) rotate(185deg);
+  }
+  45% {
+    transform: translateY(-6px) scaleX(0.98) scaleY(1.03) rotate(360deg);
+  }
+  51% {
+    transform: translateY(3px) scaleX(1.08) scaleY(0.9) rotate(360deg);
+  }
+  58% {
+    transform: translateY(-7px) scaleX(0.98) scaleY(1.03) rotate(363deg);
+  }
+  65% {
+    transform: translateY(0) scaleX(1) scaleY(1) rotate(360deg);
+  }
+  78% {
+    transform: translateY(-8px) scaleX(0.98) scaleY(1.03) rotate(357deg);
+  }
+  88% {
+    transform: translateY(1px) scaleX(1.03) scaleY(0.97) rotate(361deg);
+  }
+  95% {
+    transform: translateY(0) scaleX(1) scaleY(1) rotate(360deg);
+  }
+}
+
+@keyframes chibi-boy-shadow {
+  0%,
+  14%,
+  65%,
+  95%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.24;
+  }
+  20%,
+  51% {
+    transform: scaleX(1.12);
+    opacity: 0.28;
+  }
+  33% {
+    transform: scaleX(0.56);
+    opacity: 0.1;
+  }
+  78% {
+    transform: scaleX(0.86);
+    opacity: 0.18;
+  }
+}
+
+@keyframes boy-arm-cheer-l {
+  0% {
+    transform: rotate(-8deg);
+  }
+  100% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes boy-arm-cheer-r {
+  0% {
+    transform: rotate(8deg);
+  }
+  100% {
+    transform: rotate(-18deg);
+  }
+}
+
+/* Chibi Girl: joyful gentle bounce, warm smile & waving hand */
+.chibi-girl-mover {
+  transform-origin: 60px 128px;
+  animation: girl-bounce 2.9s ease-in-out infinite;
+}
+
+.chibi-girl-shadow {
+  transform-origin: 60px 132px;
+  animation: girl-shadow-bounce 2.9s ease-in-out infinite;
+}
+
+.chibi-girl-wave-arm {
+  transform-origin: 78px 86px;
+  animation: girl-wave 1.55s ease-in-out infinite;
+}
+
+.chibi-girl-ribbon-l {
+  transform-origin: 31px 34px;
+  animation: ribbon-flutter 2.2s ease-in-out infinite alternate;
+}
+
+.chibi-girl-ribbon-r {
+  transform-origin: 89px 34px;
+  animation: ribbon-flutter 2.2s ease-in-out 0.35s infinite alternate;
+}
+
+.ink-char--girl.is-excited .chibi-girl-mover {
+  animation-duration: 1.2s;
+}
+
+@keyframes girl-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scaleX(1) scaleY(1) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-7px) scaleX(0.98) scaleY(1.03) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(1px) scaleX(1.03) scaleY(0.97) rotate(0.5deg);
+  }
+  75% {
+    transform: translateY(-5px) scaleX(0.99) scaleY(1.02) rotate(2deg);
+  }
+}
+
+@keyframes girl-shadow-bounce {
+  0%,
+  50%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.24;
+  }
+  25%,
+  75% {
+    transform: scaleX(0.86);
+    opacity: 0.16;
+  }
+}
+
+@keyframes girl-wave {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  25% {
+    transform: rotate(-30deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(-32deg);
+  }
+}
+
+@keyframes ribbon-flutter {
+  0% {
+    transform: rotate(-6deg);
+  }
+  100% {
+    transform: rotate(9deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3C. Interactive Glowing Heart / Letter Trigger (#btn-chibi-letter)
+       Floating cleanly between the two chibi kids on the riverbank
+   -------------------------------------------------------------------------- */
+.chibi-letter-wrap {
+  position: relative;
+  align-self: flex-end;
+  margin-bottom: clamp(46px, 5.4vw, 68px);
+  margin-left: -6px;
+  margin-right: -6px;
+  z-index: 3;
+  pointer-events: auto;
+}
+
+.chibi-letter-trigger {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  animation: chibi-heart-float 2.6s ease-in-out infinite;
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+.chibi-letter-trigger::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(233, 91, 75, 0.36) 0%,
+    rgba(255, 226, 138, 0.24) 48%,
+    rgba(233, 91, 75, 0) 74%
+  );
+  pointer-events: none;
+  animation: chibi-heart-glow 2.4s ease-in-out infinite;
+}
+
+.chibi-letter-svg {
+  position: relative;
+  z-index: 1;
+  width: clamp(44px, 4.3vw, 56px);
+  height: auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 4px 10px rgba(185, 40, 33, 0.34));
+  transition: transform var(--dur-fast) var(--ease-spring), filter var(--dur-fast) var(--ease-smooth);
+}
+
+.chibi-letter-label {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: clamp(0.64rem, 0.9vw, 0.74rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  color: #a7231b;
+  background: rgba(250, 245, 234, 0.9);
+  border: 1px solid rgba(198, 57, 44, 0.36);
+  box-shadow: 0 3px 10px rgba(55, 36, 26, 0.14);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-smooth),
+    color var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth);
+}
+
+.chibi-letter-trigger:hover {
+  animation-play-state: paused;
+  transform: translateY(-4px) scale(1.09);
+}
+
+.chibi-letter-trigger:hover .chibi-letter-svg {
+  filter: drop-shadow(0 6px 14px rgba(198, 57, 44, 0.48));
+}
+
+.chibi-letter-trigger:hover .chibi-letter-label,
+.chibi-letter-trigger:focus-visible .chibi-letter-label {
+  background: var(--blossom-crimson);
+  color: var(--paper-light);
+  border-color: var(--blossom-crimson);
+}
+
+.chibi-letter-trigger:active {
+  transform: scale(0.95);
+}
+
+.chibi-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chibi-sparkle-twinkle 1.9s ease-in-out infinite;
+}
+
+.chibi-sparkle--b {
+  animation-delay: 0.65s;
+}
+
+.chibi-sparkle--c {
+  animation-delay: 1.25s;
+}
+
+@keyframes chibi-heart-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.04);
+  }
+}
+
+@keyframes chibi-heart-glow {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(0.92);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes chibi-sparkle-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.72) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(22deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Floating Letter CTA & Click Hint Refinements
+   -------------------------------------------------------------------------- */
+#ink-floating-cta,
+#ink-click-hint {
+  transition:
+    opacity 720ms var(--ease-ink),
+    transform 760ms var(--ease-ink);
+}
+
+#scene-painting.ink-choreo-active #ink-floating-cta:not(.is-revealed),
+#scene-painting.ink-choreo-active #ink-click-hint:not(.is-revealed) {
+  opacity: 0;
+  transform: translateX(-50%) translateY(12px);
+  pointer-events: none;
+}
+
+#scene-painting.ink-choreo-active #ink-floating-cta.is-revealed,
+#scene-painting.ink-choreo-active #ink-click-hint.is-revealed {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.btn-ink-letter {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 232, 184, 0.75);
+  box-shadow:
+    0 8px 22px rgba(154, 32, 24, 0.28),
+    0 0 0 3px rgba(244, 236, 220, 0.65),
+    inset 0 1px 0 rgba(255, 246, 224, 0.42);
+}
+
+.btn-ink-letter::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 248, 228, 0.34) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 620ms var(--ease-smooth);
+  pointer-events: none;
+}
+
+.btn-ink-letter:hover::after {
+  left: 125%;
+}
+
+.btn-ink-letter.is-inviting-pulse {
+  animation: inkCtaGentlePulse 2.6s ease-in-out infinite;
+}
+
+@keyframes inkCtaGentlePulse {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 22px rgba(154, 32, 24, 0.28),
+      0 0 0 3px rgba(244, 236, 220, 0.65),
+      inset 0 1px 0 rgba(255, 246, 224, 0.42);
+  }
+  50% {
+    box-shadow:
+      0 10px 28px rgba(198, 57, 44, 0.46),
+      0 0 0 7px rgba(233, 91, 75, 0.22),
+      0 0 22px rgba(243, 193, 91, 0.4),
+      inset 0 1px 0 rgba(255, 246, 224, 0.56);
+  }
+}
+
+.ink-click-hint {
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(244, 236, 220, 0.56);
+  color: var(--ink-slate);
+}
+
+/* --------------------------------------------------------------------------
+   5. Responsive Layout: Tablet, Mobile (390x844) & Short Viewports
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .ink-char-anchor--goat {
+    left: 10%;
+  }
+
+  .ink-char-anchor--chibi-group {
+    left: auto;
+    right: 6%;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  #ink-headline {
+    top: clamp(12px, 2.2vh, 22px);
+    gap: 4px;
+  }
+
+  .ink-main-title {
+    font-size: clamp(1.52rem, 6.8vw, 2.15rem);
+  }
+
+  .ink-red-seal {
+    width: 34px;
+    height: 34px;
+    font-size: 0.56rem;
+  }
+
+  .ink-sub-title {
+    font-size: 0.74rem;
+    padding: 2px 6px;
+  }
+
+  .ink-sub-title::before,
+  .ink-sub-title::after {
+    display: none;
+  }
+
+  .ink-char-anchor {
+    bottom: calc(27% - 3px);
+  }
+
+  .ink-char-anchor--goat {
+    left: 3.5%;
+  }
+
+  .ink-char--goat {
+    width: clamp(68px, 19.5vw, 84px);
+  }
+
+  .ink-char-anchor--chibi-group {
+    left: auto;
+    right: 2.5%;
+    gap: 0;
+  }
+
+  .ink-char--boy,
+  .ink-char--girl {
+    width: clamp(56px, 15.2vw, 68px);
+  }
+
+  .chibi-letter-wrap {
+    margin-bottom: clamp(40px, 11.5vw, 52px);
+    margin-left: -10px;
+    margin-right: -10px;
+  }
+
+  .chibi-letter-svg {
+    width: clamp(36px, 9.6vw, 44px);
+  }
+
+  .chibi-letter-label {
+    font-size: 0.62rem;
+    padding: 1.5px 7px;
+  }
+
+  .ink-floating-cta {
+    bottom: calc(var(--safe-bottom-clearance) + 30px);
+  }
+
+  .ink-click-hint {
+    bottom: calc(var(--dock-height) + var(--dock-offset-bottom) + 6px);
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .ink-char--goat {
+    width: 64px;
+  }
+
+  .ink-char--boy,
+  .ink-char--girl {
+    width: 52px;
+  }
+
+  .chibi-letter-wrap {
+    margin-bottom: 38px;
+    margin-left: -11px;
+    margin-right: -11px;
+  }
+
+  .chibi-letter-svg {
+    width: 34px;
+  }
+}
+
+@media (max-height: 700px) {
+  #ink-headline {
+    top: 10px;
+  }
+
+  .ink-main-title {
+    font-size: clamp(1.45rem, 3.6vw, 2.3rem);
+  }
+
+  .ink-floating-cta {
+    bottom: calc(var(--dock-height) + var(--dock-offset-bottom) + 34px);
+  }
+
+  .btn-ink-letter {
+    min-height: 38px;
+    padding: 8px 18px;
+    font-size: 0.8rem;
+  }
+
+  .ink-click-hint {
+    bottom: calc(var(--dock-height) + var(--dock-offset-bottom) + 5px);
+    font-size: 0.68rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Reduced Motion Accessibility
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  #ink-headline,
+  .ink-red-seal,
+  .ink-char-anchor,
+  #ink-floating-cta,
+  #ink-click-hint {
+    transition: opacity 200ms ease !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  #ink-headline,
+  #ink-floating-cta,
+  #ink-click-hint {
+    transform: translateX(-50%) !important;
+  }
+
+  .ink-red-seal {
+    transform: rotate(-4.5deg) !important;
+  }
+
+  .goat-body-group,
+  .goat-shadow,
+  .goat-ear-left,
+  .goat-ear-right,
+  .goat-tail,
+  .goat-charm,
+  .chibi-boy-mover,
+  .chibi-boy-shadow,
+  .chibi-boy-arm-l,
+  .chibi-boy-arm-r,
+  .chibi-girl-mover,
+  .chibi-girl-shadow,
+  .chibi-girl-wave-arm,
+  .chibi-girl-ribbon-l,
+  .chibi-girl-ribbon-r,
+  .chibi-letter-trigger,
+  .chibi-letter-trigger::before,
+  .chibi-sparkle,
+  .btn-ink-letter.is-inviting-pulse {
+    animation: none !important;
+  }
+}

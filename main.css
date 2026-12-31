@@ -1,0 +1,900 @@
+/* ==========================================================================
+   Xuân Đinh Mùi 2027 — Core Layout, Scene Transitions & Adaptive Dock
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Base Reset & Document Defaults
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--cream-card);
+  background-color: var(--red-deep);
+  transition: background-color 620ms var(--ease-smooth), color 420ms var(--ease-smooth);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body[data-scene="painting"] {
+  background-color: var(--paper-bg);
+  color: var(--ink-black);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* Accessible focus outlines adapted to active scene theme */
+:focus-visible {
+  outline: 2.5px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+body[data-scene="painting"] :focus-visible {
+  outline-color: var(--blossom-crimson);
+}
+
+/* --------------------------------------------------------------------------
+   2. App Shell & Global Fireworks Overlay
+   -------------------------------------------------------------------------- */
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#fireworks-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: var(--z-fireworks);
+}
+
+/* --------------------------------------------------------------------------
+   3. Full-Viewport Scene System & Transitions
+   -------------------------------------------------------------------------- */
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.028);
+  z-index: var(--z-scene-base);
+  transition:
+    opacity var(--dur-scene) var(--ease-smooth),
+    transform var(--dur-scene) var(--ease-smooth),
+    visibility 0s linear var(--dur-scene);
+}
+
+.scene.scene--active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+  z-index: calc(var(--z-scene-base) + 1);
+  transition:
+    opacity var(--dur-scene) var(--ease-smooth),
+    transform var(--dur-scene) var(--ease-smooth),
+    visibility 0s linear 0s;
+}
+
+/* Shared decorative background mount layer inside scenes */
+.bg-decor-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: var(--z-bg-decor);
+}
+
+/* --------------------------------------------------------------------------
+   4. Imperial Crimson Backdrop (Scenes 1 & 2)
+   -------------------------------------------------------------------------- */
+#scene-envelope,
+#scene-festive {
+  background:
+    radial-gradient(ellipse 76% 64% at 50% 40%, rgba(219, 48, 54, 0.42) 0%, transparent 65%),
+    radial-gradient(ellipse 100% 90% at 50% 50%, var(--red-imperial) 0%, var(--red-deep) 74%, var(--red-void) 100%);
+  color: var(--cream-card);
+}
+
+/* Delicate imperial gold inner frame + warm ambient vignette */
+#scene-envelope::before,
+#scene-festive::before {
+  content: '';
+  position: absolute;
+  inset: clamp(10px, 1.8vw, 22px);
+  border: 1px solid rgba(255, 226, 138, 0.22);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 4px rgba(94, 8, 13, 0.3), inset 0 0 0 5px rgba(255, 226, 138, 0.1);
+  pointer-events: none;
+  z-index: var(--z-bg-decor);
+}
+
+#scene-envelope::after,
+#scene-festive::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 46%, rgba(255, 226, 138, 0.08) 0%, transparent 55%, rgba(28, 2, 5, 0.42) 100%);
+  pointer-events: none;
+  z-index: var(--z-bg-decor);
+}
+
+/* --------------------------------------------------------------------------
+   5. Scene 1 — Envelope Stage (#scene-envelope)
+   -------------------------------------------------------------------------- */
+.envelope-stage-inner {
+  position: relative;
+  z-index: var(--z-stage-content);
+  width: min(100%, 760px);
+  height: 100%;
+  padding: clamp(20px, 4vh, 44px) var(--space-4) var(--safe-bottom-clearance);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.8vh, 28px);
+  text-align: center;
+}
+
+.envelope-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.eyebrow-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  padding: 5px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 226, 138, 0.34);
+  background: rgba(56, 3, 7, 0.38);
+  text-shadow: 0 1px 6px rgba(56, 3, 7, 0.65);
+}
+
+.script-title {
+  font-family: var(--font-script);
+  font-size: var(--text-hero);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--gold-pale);
+  text-shadow:
+    0 3px 16px rgba(56, 3, 7, 0.62),
+    0 0 28px rgba(255, 226, 138, 0.28);
+  margin-top: 4px;
+}
+
+.recipient-script {
+  font-family: var(--font-script);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 12px rgba(56, 3, 7, 0.55);
+}
+
+.recipient-script--lg {
+  font-size: clamp(1.5rem, 3.3vw, 2.25rem);
+}
+
+.envelope-mount {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: min(330px, 84vw);
+  min-height: clamp(200px, 31vh, 276px);
+  cursor: pointer;
+  border-radius: var(--radius-lg);
+  transition: transform var(--dur-normal) var(--ease-spring);
+}
+
+.envelope-mount:hover {
+  transform: translateY(-4px) scale(1.015);
+}
+
+.envelope-mount:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.envelope-prompt {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--gold-pale);
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(56, 3, 7, 0.42);
+  border: 1px solid rgba(255, 226, 138, 0.26);
+  box-shadow: 0 6px 20px rgba(38, 3, 7, 0.35);
+  cursor: pointer;
+  animation: tetPromptPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes tetPromptPulse {
+  0%,
+  100% {
+    opacity: 0.84;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Scene 2 — Festive Imperial Stage (#scene-festive)
+   -------------------------------------------------------------------------- */
+.festive-stage-inner {
+  position: relative;
+  z-index: var(--z-stage-content);
+  width: min(100%, 900px);
+  height: 100%;
+  padding: clamp(16px, 3vh, 34px) var(--space-4) var(--safe-bottom-clearance);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vh, 20px);
+  text-align: center;
+}
+
+.diamond-plaques {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.2vw, 24px);
+  min-height: clamp(56px, 8.5vh, 84px);
+  flex-wrap: nowrap;
+}
+
+.golden-medallion-mount {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: clamp(124px, 20vh, 188px);
+  min-height: clamp(124px, 20vh, 188px);
+}
+
+.festive-hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.year-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-year);
+  line-height: 0.96;
+  letter-spacing: 0.06em;
+  background: linear-gradient(
+    180deg,
+    #fff7d6 0%,
+    #ffe28a 34%,
+    #f3c15b 68%,
+    #b87e22 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 14px rgba(56, 3, 7, 0.58)) drop-shadow(0 0 22px rgba(255, 226, 138, 0.28));
+}
+
+.year-subtitle {
+  font-size: clamp(0.7rem, 1.45vw, 0.92rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 10px rgba(56, 3, 7, 0.6);
+  margin-top: 4px;
+}
+
+.festive-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.btn-festive-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 11px 26px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--red-deep);
+  background: linear-gradient(135deg, var(--gold-pale) 0%, var(--gold-bright) 42%, var(--gold-main) 100%);
+  border: 1.5px solid rgba(255, 248, 220, 0.85);
+  box-shadow: var(--shadow-gold-glow);
+  overflow: hidden;
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-smooth),
+    filter var(--dur-fast) var(--ease-smooth);
+}
+
+.btn-festive-primary:hover {
+  transform: translateY(-2px) scale(1.025);
+  box-shadow: var(--shadow-gold-strong);
+  filter: brightness(1.04);
+}
+
+.btn-festive-primary:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-festive-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--gold-pale);
+  background: rgba(56, 3, 7, 0.46);
+  border: 1.5px solid rgba(255, 226, 138, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(42, 4, 8, 0.35);
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    background-color var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth);
+}
+
+.btn-festive-secondary:hover {
+  transform: translateY(-2px);
+  background: rgba(143, 17, 25, 0.72);
+  border-color: var(--gold-bright);
+}
+
+.btn-festive-secondary:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* --------------------------------------------------------------------------
+   7. Scene 3 — Ink-Wash Peach Landscape (#scene-painting)
+      Uses ink-bloom radial clip-path reveal on entry!
+   -------------------------------------------------------------------------- */
+#scene-painting {
+  background:
+    radial-gradient(ellipse 92% 84% at 50% 40%, var(--paper-light) 0%, var(--paper-bg) 58%, var(--paper-warm) 100%);
+  color: var(--ink-black);
+  clip-path: circle(0% at 50% 54%);
+  transform: scale(1.015);
+  transition:
+    clip-path var(--dur-ink-reveal) var(--ease-ink),
+    opacity 620ms var(--ease-smooth),
+    transform 880ms var(--ease-ink),
+    visibility 0s linear var(--dur-ink-reveal);
+}
+
+#scene-painting.scene--active {
+  clip-path: circle(150% at 50% 54%);
+  transform: scale(1);
+  transition:
+    clip-path var(--dur-ink-reveal) var(--ease-ink),
+    opacity 540ms var(--ease-smooth),
+    transform 880ms var(--ease-ink),
+    visibility 0s linear 0s;
+}
+
+#ink-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: var(--z-ink-canvas);
+}
+
+.ink-headline {
+  position: absolute;
+  top: clamp(18px, 4vh, 42px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-ink-overlay-ui);
+  width: min(92vw, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.ink-title-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.8vw, 18px);
+}
+
+.ink-main-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.6vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--ink-black);
+  text-shadow: 0 2px 14px rgba(244, 236, 220, 0.9);
+}
+
+.ink-red-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(36px, 4.4vw, 48px);
+  height: clamp(36px, 4.4vw, 48px);
+  border-radius: 5px;
+  background-color: var(--seal-red);
+  color: var(--paper-light);
+  font-family: var(--font-display);
+  font-size: clamp(0.6rem, 1vw, 0.74rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  border: 1.5px solid rgba(250, 245, 234, 0.72);
+  box-shadow: 0 3px 10px rgba(185, 40, 33, 0.28), inset 0 0 0 1px rgba(120, 16, 12, 0.35);
+  transform: rotate(-4deg);
+  flex-shrink: 0;
+}
+
+.ink-sub-title {
+  font-size: clamp(0.8rem, 1.5vw, 0.98rem);
+  font-weight: 500;
+  color: var(--ink-slate);
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 10px rgba(244, 236, 220, 0.95);
+}
+
+.ink-characters-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-ink-characters);
+}
+
+.ink-floating-cta {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-bottom-clearance) + 22px);
+  transform: translateX(-50%);
+  z-index: var(--z-ink-overlay-ui);
+  display: flex;
+  justify-content: center;
+}
+
+.btn-ink-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 24px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--paper-light);
+  background: linear-gradient(135deg, var(--blossom-crimson) 0%, #a5271e 100%);
+  border: 1.5px solid rgba(250, 245, 234, 0.65);
+  box-shadow: 0 8px 24px rgba(165, 39, 30, 0.32), 0 0 0 3px rgba(244, 236, 220, 0.55);
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-smooth),
+    background-color var(--dur-fast) var(--ease-smooth);
+}
+
+.btn-ink-letter:hover {
+  transform: translateY(-2px) scale(1.025);
+  box-shadow: 0 12px 28px rgba(165, 39, 30, 0.42), 0 0 0 4px rgba(244, 236, 220, 0.72);
+}
+
+.btn-ink-letter:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.ink-click-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--dock-height) + var(--dock-offset-bottom) + 8px);
+  transform: translateX(-50%);
+  z-index: var(--z-ink-overlay-ui);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink-mist);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 8px rgba(244, 236, 220, 0.92);
+}
+
+/* --------------------------------------------------------------------------
+   8. Modal Visibility Safety Guard (Styled in detail by letter-modal.css)
+   -------------------------------------------------------------------------- */
+.letter-modal[hidden] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. Adaptive Floating Navigation Dock (#floating-dock)
+   -------------------------------------------------------------------------- */
+.floating-dock {
+  position: fixed;
+  left: 50%;
+  bottom: var(--dock-offset-bottom);
+  transform: translateX(-50%);
+  z-index: var(--z-dock);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  max-width: calc(100vw - 16px);
+  border-radius: var(--radius-pill);
+  /* Default: Crimson-Gold Translucent Glass (envelope & festive scenes) */
+  background: rgba(64, 6, 11, 0.76);
+  border: 1px solid rgba(255, 226, 138, 0.34);
+  box-shadow: var(--shadow-dock-festive);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    background-color 480ms var(--ease-smooth),
+    border-color 480ms var(--ease-smooth),
+    box-shadow 480ms var(--ease-smooth);
+}
+
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgba(253, 246, 230, 0.88);
+  transition:
+    background-color var(--dur-fast) var(--ease-smooth),
+    color var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth),
+    transform var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-smooth);
+}
+
+.dock-btn:hover {
+  background: rgba(255, 226, 138, 0.14);
+  color: var(--gold-pale);
+}
+
+.dock-btn:active {
+  transform: scale(0.95);
+}
+
+.dock-btn.is-active {
+  background: linear-gradient(135deg, var(--gold-pale) 0%, var(--gold-bright) 48%, var(--gold-main) 100%);
+  color: var(--red-deep);
+  font-weight: 700;
+  box-shadow: 0 2px 12px rgba(243, 193, 91, 0.42);
+}
+
+.dock-btn--accent {
+  border: 1px solid rgba(255, 226, 138, 0.48);
+  background: rgba(197, 31, 41, 0.34);
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.dock-btn--accent:hover {
+  background: rgba(197, 31, 41, 0.6);
+  border-color: var(--gold-bright);
+  color: var(--gold-pale);
+}
+
+.dock-btn--icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 226, 138, 0.25);
+  background: rgba(255, 226, 138, 0.08);
+  color: var(--gold-pale);
+}
+
+.dock-btn--icon[aria-pressed="true"] {
+  background: rgba(255, 226, 138, 0.24);
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  box-shadow: 0 0 14px rgba(255, 226, 138, 0.35);
+}
+
+.dock-audio-svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  pointer-events: none;
+}
+
+.dock-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 3px;
+  flex-shrink: 0;
+  background: rgba(255, 226, 138, 0.28);
+  transition: background-color 480ms var(--ease-smooth);
+}
+
+/* Warm Parchment Ink-Bordered Glass Dock when on Scene 3 (painting) */
+body[data-scene="painting"] .floating-dock {
+  background: rgba(248, 241, 227, 0.85);
+  border-color: rgba(30, 28, 26, 0.22);
+  box-shadow: var(--shadow-dock-ink);
+}
+
+body[data-scene="painting"] .dock-btn {
+  color: var(--ink-charcoal);
+}
+
+body[data-scene="painting"] .dock-btn:hover {
+  background: rgba(30, 28, 26, 0.08);
+  color: var(--ink-black);
+}
+
+body[data-scene="painting"] .dock-btn.is-active {
+  background: linear-gradient(135deg, var(--blossom-crimson) 0%, #a5271e 100%);
+  color: var(--paper-light);
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(198, 57, 44, 0.32);
+}
+
+body[data-scene="painting"] .dock-btn--accent {
+  border-color: rgba(198, 57, 44, 0.44);
+  background: rgba(198, 57, 44, 0.08);
+  color: var(--blossom-crimson);
+}
+
+body[data-scene="painting"] .dock-btn--accent:hover {
+  background: rgba(198, 57, 44, 0.16);
+  border-color: var(--blossom-crimson);
+  color: #8f1d16;
+}
+
+body[data-scene="painting"] .dock-btn--icon {
+  border-color: rgba(30, 28, 26, 0.2);
+  background: rgba(30, 28, 26, 0.05);
+  color: var(--ink-charcoal);
+}
+
+body[data-scene="painting"] .dock-btn--icon[aria-pressed="true"] {
+  background: rgba(198, 57, 44, 0.14);
+  border-color: rgba(198, 57, 44, 0.45);
+  color: var(--blossom-crimson);
+  box-shadow: 0 0 12px rgba(198, 57, 44, 0.2);
+}
+
+body[data-scene="painting"] .dock-divider {
+  background: rgba(30, 28, 26, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+   10. Responsive Adjustments (Tablet, Mobile 390x844, Compact Height)
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  :root {
+    --dock-height: 48px;
+    --dock-offset-bottom: max(10px, env(safe-area-inset-bottom, 10px));
+    --safe-bottom-clearance: calc(var(--dock-height) + var(--dock-offset-bottom) + 18px);
+  }
+
+  #scene-envelope::before,
+  #scene-festive::before {
+    inset: 8px;
+    border-radius: var(--radius-md);
+  }
+
+  .envelope-stage-inner,
+  .festive-stage-inner {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+    gap: 12px;
+  }
+
+  .festive-actions {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .btn-festive-primary,
+  .btn-festive-secondary {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 0.84rem;
+  }
+
+  .floating-dock {
+    padding: 5px 6px;
+    gap: 2px;
+    max-width: calc(100vw - 12px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .floating-dock::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dock-btn {
+    min-height: 32px;
+    padding: 6px 8px;
+    font-size: 0.72rem;
+  }
+
+  .dock-btn--icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .dock-divider {
+    height: 16px;
+    margin: 0 2px;
+  }
+
+  .ink-floating-cta {
+    bottom: calc(var(--safe-bottom-clearance) + 18px);
+  }
+
+  .btn-ink-letter {
+    min-height: 42px;
+    padding: 9px 18px;
+    font-size: 0.84rem;
+  }
+
+  .ink-click-hint {
+    font-size: 0.7rem;
+    max-width: 92vw;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .dock-btn {
+    padding: 6px 6.5px;
+    font-size: 0.68rem;
+    letter-spacing: -0.01em;
+  }
+
+  .dock-btn--icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .dock-audio-svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .eyebrow-gold {
+    letter-spacing: 0.2em;
+    padding: 4px 12px;
+  }
+
+  .year-subtitle {
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (max-height: 700px) {
+  .envelope-stage-inner,
+  .festive-stage-inner {
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .envelope-mount {
+    min-height: 175px;
+  }
+
+  .golden-medallion-mount {
+    min-width: 112px;
+    min-height: 112px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Reduced Motion Support
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .scene.scene--active,
+  #scene-painting,
+  #scene-painting.scene--active {
+    clip-path: none;
+    transform: none;
+    transition: opacity 220ms ease, visibility 0s linear 0s;
+  }
+
+  .envelope-prompt {
+    animation: none;
+  }
+
+  .envelope-mount,
+  .btn-festive-primary,
+  .btn-festive-secondary,
+  .btn-ink-letter,
+  .dock-btn {
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+}
